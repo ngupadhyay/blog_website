@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Footer } from "@/components/footer";
+import { Byline } from "@/components/byline";
 import { PostCard } from "@/components/post-card";
 import { listPublished } from "@/lib/posts";
 import { getSettings } from "@/lib/settings";
@@ -25,7 +25,7 @@ export default async function Home() {
           ))}
         </ul>
       </main>
-      <Footer />
+      <Byline />
     </>
   );
 }

@@ -5,11 +5,11 @@ import { themes } from "@/site";
 export const dynamic = "force-dynamic";
 
 export default async function manifest(): Promise<MetadataRoute.Manifest> {
-  const { name, tagline, theme } = await getSettings();
+  const { name, tagline, byline, theme } = await getSettings();
   return {
     name,
     short_name: name,
-    description: tagline,
+    description: tagline || byline,
     start_url: "/admin",
     scope: "/",
     display: "standalone",

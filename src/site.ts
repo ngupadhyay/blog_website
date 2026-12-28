@@ -5,9 +5,9 @@ export const site = {
 
 /** Used until the owner saves their own on the Settings page. */
 export const defaultSettings = {
-  name: "Story Books",
-  tagline: "Stories and notes by Neha Upadhyay",
-  footer: "",
+  name: "NU Stories",
+  tagline: "",
+  byline: "Stories brought to you by Neha Upadhyay",
   theme: "indigo" as Theme,
   about: "",
 };

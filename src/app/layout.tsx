@@ -9,10 +9,10 @@ const mukta = Mukta({ subsets: ["latin", "devanagari"], weight: ["400", "600", "
 const rozha = Rozha_One({ subsets: ["latin", "devanagari"], weight: "400", variable: "--display" });
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { name, tagline } = await getSettings();
+  const { name, tagline, byline } = await getSettings();
   return {
     title: { default: name, template: `%s | ${name}` },
-    description: tagline,
+    description: tagline || byline,
     appleWebApp: { title: name },
   };
 }

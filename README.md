@@ -1,10 +1,10 @@
-# Story Books
+# NU Stories
 
 A blog you can write from a computer or phone. Built with Next.js, Neon and Netlify.
 
 - `/` is the public blog.
 - `/admin` is the private writing area: drafts, publishing, images and backup download.
-- `/admin/settings` changes the blog's name, tagline, colours, bottom text and About page, without a deploy.
+- `/admin/settings` changes the blog's name, tagline, colours, corner line and About page, without a deploy.
 
 ## Run it locally
 

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { PostDate } from "@/components/date";
-import { Footer } from "@/components/footer";
+import { Byline } from "@/components/byline";
 import { Header } from "@/components/header";
 import { Markdown } from "@/components/markdown";
 import { coverColor } from "@/lib/cover";
@@ -44,7 +44,7 @@ export default async function PostPage({ params }: Props) {
           <Markdown>{post.body}</Markdown>
         </article>
       </main>
-      <Footer />
+      <Byline />
     </>
   );
 }

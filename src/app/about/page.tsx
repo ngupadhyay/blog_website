@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Footer } from "@/components/footer";
+import { Byline } from "@/components/byline";
 import { Header } from "@/components/header";
 import { Markdown } from "@/components/markdown";
 import { getSettings } from "@/lib/settings";
@@ -25,7 +25,7 @@ export default async function AboutPage() {
         </div>
         <Markdown>{about}</Markdown>
       </main>
-      <Footer />
+      <Byline />
     </>
   );
 }

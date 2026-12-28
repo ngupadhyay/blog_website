@@ -60,13 +60,13 @@ export async function saveSettings(
   const settings = {
     name: String(input.name).trim(),
     tagline: String(input.tagline).trim(),
-    footer: String(input.footer).trim(),
+    byline: String(input.byline).trim(),
     theme: input.theme,
     about: String(input.about).trim(),
   };
   if (!settings.name) return { ok: false, error: "Add a name for the blog." };
-  if (settings.name.length > 60 || settings.tagline.length > 160 || settings.footer.length > 200) {
-    return { ok: false, error: "The name, tagline or bottom text is too long." };
+  if (settings.name.length > 60 || settings.tagline.length > 160 || settings.byline.length > 80) {
+    return { ok: false, error: "The name, tagline or corner line is too long." };
   }
   if (!Object.hasOwn(themes, settings.theme)) return { ok: false, error: "Choose one of the colours." };
 

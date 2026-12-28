@@ -17,7 +17,7 @@ export function SettingsForm({ settings }: { settings: SavedSettings }) {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
-  const dirty = (["name", "tagline", "footer", "theme", "about"] as const).some((key) => values[key] !== saved[key]);
+  const dirty = (["name", "tagline", "byline", "theme", "about"] as const).some((key) => values[key] !== saved[key]);
 
   useEffect(() => {
     if (!dirty) return;
@@ -81,12 +81,12 @@ export function SettingsForm({ settings }: { settings: SavedSettings }) {
               <input maxLength={160} value={values.tagline} onChange={(event) => change({ tagline: event.target.value })} />
             </label>
             <label>
-              Text at the bottom of each page
+              Line in the bottom left corner
               <input
-                maxLength={200}
-                placeholder="Leave empty to show the tagline"
-                value={values.footer}
-                onChange={(event) => change({ footer: event.target.value })}
+                maxLength={80}
+                placeholder="Leave empty to hide it"
+                value={values.byline}
+                onChange={(event) => change({ byline: event.target.value })}
               />
             </label>
 

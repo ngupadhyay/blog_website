@@ -25,7 +25,7 @@ await pool.query(`
     id boolean PRIMARY KEY DEFAULT true CHECK (id),
     name text NOT NULL,
     tagline text NOT NULL,
-    footer text NOT NULL,
+    byline text NOT NULL,
     theme text NOT NULL,
     about text NOT NULL,
     version integer NOT NULL DEFAULT 1
