@@ -1,13 +1,36 @@
+/* A shelf of coloured book covers: each post is a cover, with its photo or its title on it. */
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#ffffff, #10181b);
-  --surface: light-dark(#eef4f3, #1a262a);
-  --text: light-dark(#152326, #e4eceb);
-  --muted: light-dark(#53666a, #9db0b1);
-  --line: light-dark(#cbd8d7, #33454a);
-  --accent: light-dark(#0b5d57, #6fd0c3);
-  --on-accent: light-dark(#ffffff, #0b2422);
+  --bg: light-dark(#ffffff, #12131f);
+  --surface: light-dark(#eff1fa, #1e2033);
+  --text: light-dark(#191b33, #e8e9f4);
+  --muted: light-dark(#585c7c, #a6aac8);
+  --line: light-dark(#d3d6e8, #373b58);
+  --accent: light-dark(#26307f, #aab4ff);
+  --on-accent: light-dark(#ffffff, #14173a);
   --danger: light-dark(#a32626, #ff9b92);
+}
+
+.indigo,
+.masthead,
+.site-header {
+  background: #26307f;
+  color: #ffffff;
+}
+
+.marigold {
+  background: #f5b324;
+  color: #1c1a38;
+}
+
+.madder {
+  background: #b0254c;
+  color: #ffffff;
+}
+
+.leaf {
+  background: #0e664c;
+  color: #ffffff;
 }
 
 * {
@@ -16,6 +39,7 @@
 
 body {
   margin: 0;
+  overflow-x: clip;
   background: var(--bg);
   color: var(--text);
   font: 1.125rem/1.65 var(--font), system-ui, sans-serif;
@@ -26,11 +50,38 @@ body {
   display: none !important;
 }
 
-.site-header,
 main {
   max-width: 46rem;
   margin-inline: auto;
   padding-inline: 1.25rem;
+}
+
+main.wide {
+  max-width: 72rem;
+}
+
+.masthead > div {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: clamp(3rem, 9vw, 6.5rem) 1.25rem clamp(2rem, 5vw, 3.5rem);
+}
+
+.masthead h1 {
+  margin: 0;
+  font: 400 clamp(3.2rem, 13vw, 8rem) / 1 var(--display), serif;
+  color: #f5b324;
+}
+
+.masthead p {
+  margin: 1rem 0 0;
+  font-size: 1.25rem;
+}
+
+.site-footer {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 1.5rem 1.25rem 3rem;
+  color: var(--muted);
 }
 
 .site-header {
@@ -38,18 +89,34 @@ main {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  min-height: 4.5rem;
+  min-height: 4rem;
+  padding-inline: max(1.25rem, (100% - 69.5rem) / 2);
 }
 
-.site-name {
-  color: var(--text);
-  font-weight: 800;
-  font-size: 1.25rem;
+.site-header button.plain {
+  color: inherit;
+}
+
+.site-header a {
+  color: inherit;
+}
+
+.site-header :focus-visible {
+  outline-color: #f5b324;
+}
+
+.site-header .site-name {
+  color: #f5b324;
+  font: 400 1.6rem/1.2 var(--display), serif;
   text-decoration: none;
 }
 
 main {
   padding-block: 1.5rem 5rem;
+}
+
+main.wide {
+  padding-top: 3rem;
 }
 
 main.narrow {
@@ -85,54 +152,117 @@ time {
   font-size: 1rem;
 }
 
-.intro {
-  margin: 0 0 2.5rem;
-  color: var(--muted);
-}
-
 .empty {
   padding: 2rem 1.25rem;
   background: var(--surface);
   border-radius: 0.5rem;
 }
 
-.post-list,
+.shelf,
 .admin-list {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.post-list li {
+.shelf {
   display: grid;
-  grid-template-columns: 8rem 1fr;
-  gap: 0 1.5rem;
-  padding-block: 1.5rem;
-  border-top: 1px solid var(--line);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 3rem 2rem;
 }
 
-.post-list time {
-  padding-top: 0.2rem;
+.cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 0.2rem 0.5rem 0.5rem 0.2rem;
 }
 
-.post-list h2 {
-  margin: 0 0 0.35rem;
-  font-size: 1.5rem;
+.book {
+  display: flex;
+  align-items: flex-end;
+  padding: 1.5rem 1.5rem 1.25rem 2.5rem;
+  box-shadow: inset 1rem 0 rgb(0 0 0 / 0.2);
 }
 
-.post-list h2 a {
-  color: var(--text);
+.empty-book {
+  max-width: 26rem;
+  margin: 0;
+  font: 400 2.2rem/1.2 var(--display), serif;
+}
+
+.card h2 {
+  margin: 0;
+  font: 400 2.1rem/1.2 var(--display), serif;
+}
+
+.book h2 {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+}
+
+.card h2 a {
+  color: inherit;
   text-decoration: none;
 }
 
-.post-list h2 a:hover {
-  color: var(--accent);
+.card:hover h2 a {
   text-decoration: underline;
+  text-decoration-thickness: 2px;
 }
 
-.post-list p {
-  margin: 0;
+.card {
+  position: relative;
+}
+
+.card h2 a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.card h2 a:focus-visible {
+  outline: none;
+}
+
+.card:has(a:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 6px;
+}
+
+.card-text {
+  padding-top: 1rem;
+}
+
+.card-text p {
+  margin: 0.35rem 0 0.5rem;
   overflow-wrap: anywhere;
+}
+
+.card.featured {
+  grid-column: 1 / -1;
+}
+
+.featured h2 {
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1.15;
+}
+
+.post-title {
+  margin: -1.5rem calc(50% - 50vw) 2.5rem;
+  padding: clamp(2.5rem, 8vw, 5rem) calc(50vw - 50%) clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.post-title h1 {
+  margin: 0 0 1rem;
+  font: 400 clamp(2.4rem, 8vw, 4.4rem) / 1.12 var(--display), serif;
+}
+
+.post-title time {
+  color: inherit;
 }
 
 .prose {
@@ -321,8 +451,7 @@ fieldset {
 
 .title-input {
   padding: 0 0 0.75rem;
-  font-size: clamp(1.7rem, 6vw, 2.3rem);
-  font-weight: 800;
+  font: 400 clamp(1.8rem, 6vw, 2.6rem) / 1.25 var(--display), serif;
 }
 
 .editor textarea {
@@ -406,8 +535,19 @@ fieldset {
   margin: 0;
 }
 
-@media (max-width: 36rem) {
-  .post-list li {
-    grid-template-columns: 1fr;
+@media (min-width: 48rem) {
+  .card.featured {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    align-items: end;
+    gap: 2.5rem;
+  }
+
+  .featured .card-text {
+    padding-top: 0;
+  }
+
+  .featured .cover {
+    aspect-ratio: 16 / 10;
   }
 }

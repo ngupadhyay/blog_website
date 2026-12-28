@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Mukta } from "next/font/google";
+import { Mukta, Rozha_One } from "next/font/google";
 import { site } from "@/site";
 import "./globals.css";
 
 const mukta = Mukta({ subsets: ["latin", "devanagari"], weight: ["400", "600", "800"], variable: "--font" });
+const rozha = Rozha_One({ subsets: ["latin", "devanagari"], weight: "400", variable: "--display" });
 
 export const metadata: Metadata = {
   title: { default: site.name, template: `%s | ${site.name}` },
@@ -12,15 +13,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#10181b" },
-  ],
+  themeColor: "#26307f",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={mukta.variable}>
+    <html lang="en" className={`${mukta.variable} ${rozha.variable}`}>
       <body>{children}</body>
     </html>
   );
