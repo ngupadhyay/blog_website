@@ -1,0 +1,8 @@
+[build]
+  command = "npm run netlify-build"
+  publish = ".next"
+  # Exit code 0 skips the build. Previews would share the live database, so only production is built.
+  ignore = '[ "$CONTEXT" != "production" ]'
+
+[build.environment]
+  NODE_VERSION = "24"

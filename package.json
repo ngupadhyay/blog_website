@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "migrate": "node --env-file-if-exists=.env.local scripts/migrate.ts",
-    "vercel-build": "node scripts/migrate.ts && next build",
+    "netlify-build": "node scripts/migrate.ts && next build",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node --test src/**/*.test.ts"
   },

@@ -1,6 +1,6 @@
 # Story Books
 
-A blog you can write from a computer or phone. Built with Next.js, Neon and Vercel.
+A blog you can write from a computer or phone. Built with Next.js, Neon and Netlify.
 
 - `/` is the public blog.
 - `/admin` is the private writing area: drafts, publishing, images and backup download.
@@ -22,29 +22,39 @@ Open http://localhost:3000/login and use the owner email and password from `.env
 
 ## Put it online
 
-1. In Vercel, import this GitHub repository. The first deployment fails until the next steps are done.
-2. In the Vercel project, add a Neon database from the Marketplace.
-   - Choose the Singapore region. It supports image storage and matches the region in `vercel.json`.
-   - Keep password credentials. Do not choose OIDC tokens.
-   - Turn on database branches for Preview, so previews never touch live posts.
-3. With the [Neon CLI](https://neon.com/docs/cli), link this folder to the project and run `neon buckets create blog`.
-4. Follow [Add Object Storage variables](https://neon.com/docs/guides/vercel-manual#add-object-storage-variables) to add the four `AWS_*` variables.
-5. Add these variables in Vercel for Production and Preview:
+You need free accounts at [Neon](https://neon.com) (saves posts and photos) and [Netlify](https://www.netlify.com) (runs the website). Sign up to both with GitHub.
+
+### 1. Neon
+
+1. Create a project in the region **AWS US East (Ohio)**. Netlify's free plan runs the site there too.
+2. Open **Object storage** and create a bucket named `blog`. Choose **Private**.
+3. Click **Connect** and copy the connection string. It starts with `postgresql://`.
+4. In **Connect**, open the **Storage** tab, choose **Parameters only**, reveal the credential and copy the four values.
+
+### 2. Netlify
+
+1. Add a new project, import it from GitHub and choose this repository. The build settings are already in `netlify.toml`.
+2. Add these environment variables. If the first deploy runs before they are set, it fails; that is harmless.
 
    | Name | Value |
    | --- | --- |
-   | `STORAGE_BUCKET` | `blog` |
-   | `OWNER_EMAIL` | Your sign-in email |
-   | `OWNER_PASSWORD` | At least 12 characters |
-   | `BETTER_AUTH_SECRET` | Output of `openssl rand -base64 32` |
-   | `CRON_SECRET` | Output of `openssl rand -hex 32` |
+   | `DATABASE_URL` | Neon connection string |
+   | `STORAGE_ENDPOINT_URL_S3` | Neon's `AWS_ENDPOINT_URL_S3` |
+   | `STORAGE_REGION` | Neon's `AWS_REGION` |
+   | `STORAGE_ACCESS_KEY_ID` | Neon's `AWS_ACCESS_KEY_ID` |
+   | `STORAGE_SECRET_ACCESS_KEY` | Neon's `AWS_SECRET_ACCESS_KEY` |
+   | `OWNER_EMAIL` | The email you want to sign in with |
+   | `OWNER_PASSWORD` | A new password, at least 12 characters |
+   | `BETTER_AUTH_SECRET` | A different random text, at least 32 characters |
 
-   With a custom domain, also set `BETTER_AUTH_URL` to `https://your-domain` for Production only.
-6. Redeploy.
+   Names start with `STORAGE_` because Netlify does not allow names starting with `AWS_`.
+3. Deploy the project again, then open `/login` on your site.
 
-After that, each push to `main` updates the live site, and each pull request gets a preview. To undo a bad release, use Instant Rollback in Vercel.
+After that, each push to `main` updates the live site. Pull requests are tested by GitHub but not deployed, because a preview would use your live posts. To undo a bad release, open an earlier deploy in Netlify and choose **Publish deploy**.
 
-**Forgotten password:** change `OWNER_PASSWORD` in Vercel and redeploy. This also signs out every device.
+**Free plan limit:** Netlify gives 300 credits a month and each update of the live site uses 15. Visits use credits too. Writing posts does not redeploy the site. If credits run out, the site is paused until the next month.
+
+**Forgotten password:** change `OWNER_PASSWORD` in Netlify and deploy again. This also signs out every device.
 
 ## Write from a phone
 
