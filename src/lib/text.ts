@@ -1,5 +1,6 @@
 export function excerpt(markdown: string, max = 180) {
   const text = markdown
+    .replace(/^#{1,6}\s.*$/gm, "")
     .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
     .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
     .replace(/^\s*(?:[#>]+|[-*+]|\d+\.)\s+/gm, "")
