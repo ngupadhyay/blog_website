@@ -1,18 +1,20 @@
+import Link from "next/link";
 import { Footer } from "@/components/footer";
 import { PostCard } from "@/components/post-card";
 import { listPublished } from "@/lib/posts";
-import { site } from "@/site";
+import { getSettings } from "@/lib/settings";
 
 export const dynamic = "force-static";
 
 export default async function Home() {
-  const posts = await listPublished();
+  const [posts, { name, tagline, about }] = await Promise.all([listPublished(), getSettings()]);
   return (
     <>
       <header className="masthead">
         <div>
-          <h1>{site.name}</h1>
-          <p>{site.description}</p>
+          <h1>{name}</h1>
+          {tagline && <p>{tagline}</p>}
+          {about && <Link href="/about">About</Link>}
         </div>
       </header>
       <main className="wide">

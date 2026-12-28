@@ -6,14 +6,45 @@
   --text: light-dark(#191b33, #e8e9f4);
   --muted: light-dark(#585c7c, #a6aac8);
   --line: light-dark(#d3d6e8, #373b58);
-  --accent: light-dark(#26307f, #aab4ff);
-  --on-accent: light-dark(#ffffff, #14173a);
   --danger: light-dark(#a32626, #ff9b92);
 }
 
-.indigo,
+[data-theme="indigo"] {
+  --band: #26307f;
+  --band-accent: #f5b324;
+  --accent: light-dark(#26307f, #aab4ff);
+  --on-accent: light-dark(#ffffff, #14173a);
+}
+
+[data-theme="forest"] {
+  --band: #0d4a3a;
+  --band-accent: #f0c14b;
+  --accent: light-dark(#0d5a46, #7fd6b8);
+  --on-accent: light-dark(#ffffff, #06261d);
+}
+
+[data-theme="rose"] {
+  --band: #8a1c42;
+  --band-accent: #ffe3bd;
+  --accent: light-dark(#8a1c42, #ffa3bf);
+  --on-accent: light-dark(#ffffff, #3a0a1b);
+}
+
+[data-theme="midnight"] {
+  --band: #1b1d2a;
+  --band-accent: #8fd3f5;
+  --accent: light-dark(#17587a, #8fd3f5);
+  --on-accent: light-dark(#ffffff, #0b2431);
+}
+
+.band,
 .masthead,
 .site-header {
+  background: var(--band);
+  color: #ffffff;
+}
+
+.indigo {
   background: #26307f;
   color: #ffffff;
 }
@@ -69,12 +100,28 @@ main.wide {
 .masthead h1 {
   margin: 0;
   font: 400 clamp(3.2rem, 13vw, 8rem) / 1 var(--display), serif;
-  color: #f5b324;
+  color: var(--band-accent);
 }
 
 .masthead p {
   margin: 1rem 0 0;
   font-size: 1.25rem;
+}
+
+.masthead a {
+  display: inline-block;
+  margin-top: 1.25rem;
+  color: inherit;
+}
+
+.masthead a:focus-visible {
+  outline-color: var(--band-accent);
+}
+
+.site-header nav {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
 }
 
 .site-footer {
@@ -102,11 +149,11 @@ main.wide {
 }
 
 .site-header :focus-visible {
-  outline-color: #f5b324;
+  outline-color: var(--band-accent);
 }
 
 .site-header .site-name {
-  color: #f5b324;
+  color: var(--band-accent);
   font: 400 1.6rem/1.2 var(--display), serif;
   text-decoration: none;
 }
@@ -391,6 +438,49 @@ button.danger,
 
 .error {
   margin: 0;
+}
+
+.stack legend {
+  padding: 0;
+  font-weight: 600;
+}
+
+.stack section h2 {
+  margin: 1.5rem 0 0;
+}
+
+.hint {
+  margin: 0.25rem 0 1rem;
+  color: var(--muted);
+}
+
+.themes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.themes label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.themes input {
+  width: 1.25rem;
+  min-height: 1.25rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.swatch {
+  padding: 0.3rem 0.8rem;
+  border-radius: 0.2rem 0.5rem 0.5rem 0.2rem;
+  color: var(--band-accent);
+  font: 400 1.5rem/1.3 var(--display), serif;
 }
 
 .title-row {
