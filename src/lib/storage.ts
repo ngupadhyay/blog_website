@@ -1,7 +1,16 @@
 import { GetObjectCommand, NoSuchKey, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 
-const client = new S3Client({ forcePathStyle: true });
-const Bucket = process.env.STORAGE_BUCKET;
+// Netlify reserves the standard AWS_* names, so these are passed explicitly.
+const client = new S3Client({
+  forcePathStyle: true,
+  endpoint: process.env.STORAGE_ENDPOINT_URL_S3,
+  region: process.env.STORAGE_REGION,
+  credentials: {
+    accessKeyId: process.env.STORAGE_ACCESS_KEY_ID ?? "",
+    secretAccessKey: process.env.STORAGE_SECRET_ACCESS_KEY ?? "",
+  },
+});
+const Bucket = "blog";
 
 export async function putObject(Key: string, Body: Uint8Array | string, ContentType: string) {
   await client.send(new PutObjectCommand({ Bucket, Key, Body, ContentType }));

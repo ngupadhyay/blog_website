@@ -2,7 +2,7 @@ import { imageType } from "@/lib/image-type";
 import { isOwner } from "@/lib/session";
 import { putObject } from "@/lib/storage";
 
-// Vercel rejects request bodies above 4.5 MB.
+// Netlify rejects binary request bodies above about 4.5 MB.
 const MAX_BYTES = 4_000_000;
 
 export async function POST(request: Request) {
