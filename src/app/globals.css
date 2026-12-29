@@ -234,8 +234,20 @@ time {
   display: block;
   width: 100%;
   aspect-ratio: 3 / 2;
-  object-fit: cover;
   border-radius: 0.2rem 0.5rem 0.5rem 0.2rem;
+}
+
+/* Photos are shrunk to fit, never cropped. */
+img.cover {
+  object-fit: contain;
+  background: var(--surface);
+}
+
+.featured img.cover {
+  width: auto;
+  max-width: 100%;
+  max-height: min(36rem, 70vh);
+  aspect-ratio: auto;
 }
 
 .book {
@@ -645,11 +657,16 @@ fieldset {
     gap: 2.5rem;
   }
 
+  .card.featured:has(> img) {
+    grid-template-columns: fit-content(60%) 1fr;
+    align-items: center;
+  }
+
   .featured .card-text {
     padding-top: 0;
   }
 
-  .featured .cover {
+  .featured .book {
     aspect-ratio: 16 / 10;
   }
 }
