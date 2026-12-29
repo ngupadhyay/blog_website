@@ -2,11 +2,10 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { removePost, savePost } from "@/app/admin/actions";
-import { prepareImage } from "@/lib/prepare-image";
 import { Header } from "./header";
-import { Markdown } from "./markdown";
+import { MarkdownField } from "./markdown-field";
 
 type EditorPost = {
   version: number;
@@ -40,13 +39,10 @@ export function Editor({ id, post }: { id: string; post: EditorPost | null }) {
   const [saved, setSaved] = useState(post);
   const [title, setTitle] = useState(post?.title ?? "");
   const [body, setBody] = useState(post?.body ?? "");
-  const [preview, setPreview] = useState(false);
   const [busy, setBusy] = useState<"" | "saving" | "uploading">("");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [recovered, setRecovered] = useState<LocalCopy | null>(null);
-  const textarea = useRef<HTMLTextAreaElement>(null);
-  const fileInput = useRef<HTMLInputElement>(null);
 
   // Every unsaved new post shares one key, so it can be found again after the tab is closed.
   const localKey = `unsaved-post:${saved ? id : "new"}`;
@@ -122,48 +118,6 @@ export function Editor({ id, post }: { id: string; post: EditorPost | null }) {
     setBusy("");
   }
 
-  function insert(before: string, after = "", placeholder = "") {
-    const field = textarea.current;
-    if (!field) return;
-    const { selectionStart: start, selectionEnd: end, value } = field;
-    const selected = value.slice(start, end) || placeholder;
-    change({ body: value.slice(0, start) + before + selected + after + value.slice(end) });
-    requestAnimationFrame(() => {
-      field.focus();
-      field.setSelectionRange(start + before.length, start + before.length + selected.length);
-    });
-  }
-
-  function insertLine(prefix: string) {
-    const field = textarea.current;
-    if (!field) return;
-    const start = field.value.lastIndexOf("\n", field.selectionStart - 1) + 1;
-    const caret = field.selectionStart + prefix.length;
-    change({ body: field.value.slice(0, start) + prefix + field.value.slice(start) });
-    requestAnimationFrame(() => {
-      field.focus();
-      field.setSelectionRange(caret, caret);
-    });
-  }
-
-  async function upload(file: File) {
-    setBusy("uploading");
-    setError("");
-    try {
-      const response = await fetch("/api/images", { method: "POST", body: await prepareImage(file) });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(result.error ?? "Couldn't upload that image. Try again.");
-      const alt = file.name.replace(/\.[^.]+$/, "").replace(/[[\]\\]/g, "");
-      insert(`\n\n![${alt}](${result.url})\n\n`);
-    } catch (cause) {
-      const offline = cause instanceof TypeError;
-      setError(offline || !(cause instanceof Error) ? "Couldn't upload. Check your connection." : cause.message);
-    } finally {
-      setBusy("");
-      if (fileInput.current) fileInput.current.value = "";
-    }
-  }
-
   const status = busy === "saving" ? "Saving…" : busy === "uploading" ? "Adding image…" : message || (dirty ? "Not saved yet" : "");
 
   return (
@@ -205,49 +159,13 @@ export function Editor({ id, post }: { id: string; post: EditorPost | null }) {
             onChange={(event) => change({ title: event.target.value })}
           />
 
-          <div className="toolbar">
-            <button type="button" aria-label="Bold" disabled={preview} onClick={() => insert("**", "**", "bold")}>
-              <b>B</b>
-            </button>
-            <button type="button" aria-label="Italic" disabled={preview} onClick={() => insert("*", "*", "italic")}>
-              <i>I</i>
-            </button>
-            <button type="button" disabled={preview} onClick={() => insertLine("## ")}>
-              Heading
-            </button>
-            <button type="button" disabled={preview} onClick={() => insertLine("- ")}>
-              List
-            </button>
-            <button type="button" disabled={preview} onClick={() => insert("[", "](https://)", "link text")}>
-              Link
-            </button>
-            <button type="button" disabled={preview} onClick={() => fileInput.current?.click()}>
-              Image
-            </button>
-            <button type="button" aria-pressed={preview} onClick={() => setPreview(!preview)}>
-              Preview
-            </button>
-          </div>
-          <input
-            ref={fileInput}
-            type="file"
-            accept="image/*"
-            hidden
-            onChange={(event) => event.target.files?.[0] && upload(event.target.files[0])}
-          />
-
-          {preview && (
-            <div className="preview">
-              <Markdown>{body || "*Nothing to preview yet.*"}</Markdown>
-            </div>
-          )}
-          <textarea
-            ref={textarea}
-            hidden={preview}
-            aria-label="Post"
+          <MarkdownField
+            label="Post"
             placeholder="Write your post…"
             value={body}
-            onChange={(event) => change({ body: event.target.value })}
+            onChange={(body) => change({ body })}
+            onUploading={(uploading) => setBusy(uploading ? "uploading" : "")}
+            onError={setError}
           />
 
           {error && (

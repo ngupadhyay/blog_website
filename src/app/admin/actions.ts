@@ -3,6 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { createPost, deletePost, updatePost, type PostInput } from "@/lib/posts";
 import { isOwner } from "@/lib/session";
+import { updateSettings, type SavedSettings } from "@/lib/settings";
+import { themes, type Settings } from "@/site";
 
 export type SaveResult =
   | { ok: true; version: number; slug: string; published: boolean }
@@ -46,4 +48,35 @@ export async function removePost(id: string) {
   await deletePost(id);
   refreshPublicPages();
   return { ok: true as const };
+}
+
+export async function saveSettings(
+  version: number,
+  input: Settings,
+): Promise<{ ok: true; settings: SavedSettings } | { ok: false; error: string }> {
+  if (!(await isOwner())) {
+    return { ok: false, error: "You're signed out. Copy any long text, then sign in again." };
+  }
+  const settings = {
+    name: String(input.name).trim(),
+    tagline: String(input.tagline).trim(),
+    byline: String(input.byline).trim(),
+    theme: input.theme,
+    about: String(input.about).trim(),
+  };
+  if (!settings.name) return { ok: false, error: "Add a name for the blog." };
+  if (settings.name.length > 60 || settings.tagline.length > 160 || settings.byline.length > 80) {
+    return { ok: false, error: "The name, tagline or corner line is too long." };
+  }
+  if (!Object.hasOwn(themes, settings.theme)) return { ok: false, error: "Choose one of the colours." };
+
+  const saved = await updateSettings(Number(version), settings);
+  if (saved === null) {
+    return {
+      ok: false,
+      error: "Settings were changed on another device. Copy your text, then reload to see the latest version.",
+    };
+  }
+  revalidatePath("/", "layout");
+  return { ok: true, settings: { ...settings, version: saved } };
 }

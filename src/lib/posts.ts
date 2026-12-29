@@ -1,4 +1,5 @@
 import { pool } from "./auth";
+import { getSettings } from "./settings";
 import { slugify } from "./slug";
 
 export type Post = {
@@ -86,5 +87,5 @@ export async function deletePost(id: string) {
 }
 
 export async function exportPosts() {
-  return JSON.stringify({ exported_at: new Date(), posts: await listAll() }, null, 2);
+  return JSON.stringify({ exported_at: new Date(), settings: await getSettings(), posts: await listAll() }, null, 2);
 }

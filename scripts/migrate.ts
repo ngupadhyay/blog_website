@@ -19,6 +19,19 @@ await pool.query(`
   )
 `);
 
+// A single row: id can only be true.
+await pool.query(`
+  CREATE TABLE IF NOT EXISTS settings (
+    id boolean PRIMARY KEY DEFAULT true CHECK (id),
+    name text NOT NULL,
+    tagline text NOT NULL,
+    byline text NOT NULL,
+    theme text NOT NULL,
+    about text NOT NULL,
+    version integer NOT NULL DEFAULT 1
+  )
+`);
+
 const email = process.env.OWNER_EMAIL?.trim().toLowerCase();
 const password = process.env.OWNER_PASSWORD;
 if (!email || !password) throw new Error("Set OWNER_EMAIL and OWNER_PASSWORD");

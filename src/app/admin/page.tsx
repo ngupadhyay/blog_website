@@ -11,6 +11,7 @@ export default async function AdminPage() {
   return (
     <>
       <Header>
+        <Link href="/admin/settings">Settings</Link>
         <SignOut />
       </Header>
       <main>
